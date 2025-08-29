@@ -17,16 +17,17 @@ Send "À "
 #WheelUp::Send "{Volume_Up 2}"	    ; #Winkey + Scroll mouse wheel up = increase volume
 #WheelDown::Send "{Volume_Down 2}"	; #Winkey + Scroll mouse wheel down = decrease volume
 #MButton::Volume_Mute	              ; #Winkey + Pressing mouse wheel = mute speakers
-; Bascule sur la fenêtre YouTube Music, met pause à la musique avec Espace, retourne sur la fenêtre précédente
+; CapsLock & Space:: {		   ; Bascule sur la fenêtre YouTube Music, met pause à la musique avec Espace, retourne sur la fenêtre précédente
+; WinExist("A")                ; Enregistre la fenêtre actuelle pour WinActivate
+; Sleep 50
+; WinActivate "Music"          ; Passe sur la fenêtre de YouTube Music
+; Sleep 50
+; SendInput "{Space}"          ; Appuie sur Espace pour mettre en pause
+; Sleep 50
+; WinActivate                  ; retourne sur la fenêtre précédente
+; }
 CapsLock & Space:: {
-WinExist("A")               ; Enregistre la fenêtre actuelle pour WinActivate
-Sleep 50
-WinActivate "Music"         ; Passe sur la fenêtre de YouTube Music
-Sleep 50
-SendInput "{Space}"         ; Appuie sur Espace pour mettre en pause
-Sleep 50
-; SendInput "{Media_Play_Pause}"
-WinActivate                 ; retourne sur la fenêtre précédente
+SendInput "{Media_Play_Pause}"
 }
 CapsLock & "::Media_Next    ; passe à la musique suivante
 CapsLock & é::Media_Prev    ; passe à la musique précédente
@@ -54,11 +55,12 @@ SubStr(StrLower(A_Clipboard),2)              ; insère le reste des lettres du p
 )
 }
 CapsLock & D:: {
-if WinExist("cmd")
-; if WinExist("ahk_exe WindowsTerminal.exe")   ; pour Windows 11
+; if WinExist("cmd")
+if WinExist("ahk_exe WindowsTerminal.exe")   ; pour Windows 11
     WinActivate                              ; bascule sur la fenêtre du cmd actuellement ouverte
 else
 	  Run 'cmd /k cd "C:\Users\%username%\'    ; ouvre la fenêtre du CMD dans le dossier utilisateur
+}
 CapsLock & N:: {
 if WinExist("OneNote")
     WinActivate                              ; bascule sur la fenêtre de OneNote actuellement ouverte
@@ -80,7 +82,7 @@ CapsLock & E:: {
 CapsLock & F:: {                             ; ouvre le script autohotkey dans Notepad++
     Run '"C:\Program Files\Notepad++\notepad++.exe" "C:\Users\%username%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\thomaslinux.ahk'
 }
-CapsLock & Z {                               ; envoie le texte Hello Wold
+CapsLock & Z:: {                               ; envoie le texte Hello Wold
 SendText "Hello World"
 }
 ; 2 pour supprimer
