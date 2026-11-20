@@ -1,3 +1,5 @@
+#Requires AutoHotkey v2.0
+
 ; configuration
 cord := "Cordialement,{Enter}Thomas"
 ::cord:: {
@@ -6,12 +8,12 @@ Send cord
 
 ; Correcteur
 :**:é  ::É
-:*C:A :: {
-Send "À "
-}
+:**:à  ::À
+:**:ç  ::Ç
 :**:Etait::Était
 :**:bjr ::Bonjour,
-:C:Ca::Ça
+
+; :C:Ca::Ça
 
 ; Speakers/Heaphones/Output Controls/Multimedia
 #WheelUp::Send "{Volume_Up 2}"	    ; #Winkey + Scroll mouse wheel up = increase volume
