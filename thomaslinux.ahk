@@ -2,8 +2,8 @@
 
 ; configuration
 cord := "Cordialement,{Enter}Thomas"
-::cord:: {
-Send cord
+:**:cord:: {
+    Send cord
 }
 
 ; Correcteur
@@ -13,11 +13,13 @@ Send cord
 :**:Etait::Était
 :**:bjr ::Bonjour,
 
-; :C:Ca::Ça
+:C:Ca::Ça
 
 ; Speakers/Heaphones/Output Controls/Multimedia
-#WheelUp::Send "{Volume_Up 2}"	    ; #Winkey + Scroll mouse wheel up = increase volume
-#WheelDown::Send "{Volume_Down 2}"	; #Winkey + Scroll mouse wheel down = decrease volume
+#WheelUp:: Send "{Volume_Up 2}"	    ; #Winkey + Scroll mouse wheel up = increase volume
+#WheelDown:: Send "{Volume_Down 2}"	; #Winkey + Scroll mouse wheel down = decrease volume
+CapsLock & &:: Send "{Volume_Down 2}"
+CapsLock & ':: Send "{Volume_Up 2}" ; '
 #MButton::Volume_Mute	              ; #Winkey + Pressing mouse wheel = mute speakers
 ; CapsLock & Space:: {		   ; Bascule sur la fenêtre YouTube Music, met pause à la musique avec Espace, retourne sur la fenêtre précédente
 ; WinExist("A")                ; Enregistre la fenêtre actuelle pour WinActivate
@@ -29,66 +31,81 @@ Send cord
 ; WinActivate                  ; retourne sur la fenêtre précédente
 ; }
 CapsLock & Space:: {
-SendInput "{Media_Play_Pause}"
+    SendInput "{Media_Play_Pause}"
 }
-CapsLock & "::Media_Next    ; passe à la musique suivante
+
+CapsLock & "::Media_Next    ; passe à la musique suivante "
 CapsLock & é::Media_Prev    ; passe à la musique précédente
 
-; Verr Maj devient utile
-CapsLock & A:: {
-Send(FormatTime(A_Now, "/MM/yyyy"))          ; insère le mois et l'année
+; # gestionnaire de presse papier copyq
+#V:: {
+    if WinExist("ahk_exe copyq.exe")
+        WinActivate
+    else
+        Run "C:\Users\Utilisateur\AppData\Local\Programs\CopyQ\copyq.exe --start-server show"
 }
-CapsLock & &:: {
-Send(FormatTime(A_Now, "dd/MM/yyyy HH:mm"))  ; insère la date du jour
+; ouvrir l'explorateur windows
+#e:: {
+    if WinExist("ahk_class CabinetWClass")
+        WinActivate
+    else
+        Run 'explorer.exe "' EnvGet("USERPROFILE") "\Downloads" '"'
 }
-CapsLock & V:: {
-Send(A_Clipboard)                            ; insère le presse-papier sans mise en forme en simulant l'écriture de caractères
-}
-CapsLock & B:: {
-Send(StrUpper(A_Clipboard))                  ; insère le presse-papier en majuscules
+
+; # Verr Maj devient utile
+;CapsLock & A:: {
+;Send(FormatTime(A_Now, "/MM/yyyy"))          ; insère le mois et l'année
+;}
+;CapsLock & &:: {
+;Send(FormatTime(A_Now, "dd/MM/yyyy HH:mm"))  ; insère la date du jour
+;}
+CapsLock & X:: {
+    Send(
+        StrUpper(SubStr(A_Clipboard, 1, 1))                    ; insère la première lettre du presse-papier
+        SubStr(StrLower(A_Clipboard), 2)              ; insère le reste des lettres du presse-papier en minuscules
+    )
 }
 CapsLock & C:: {
-Send(StrLower(A_Clipboard))                  ; insère le presse-papier en minuscules
+    Send(StrLower(A_Clipboard))                  ; insère le presse-papier en minuscules
 }
-CapsLock & X:: {
-Send(
-SubStr(A_Clipboard, 1, 1)                    ; insère la première lettre du presse-papier
-SubStr(StrLower(A_Clipboard),2)              ; insère le reste des lettres du presse-papier en minuscules
-)
+CapsLock & V:: {
+    Send(A_Clipboard)                            ; insère le presse-papier sans mise en forme en simulant l'écriture de caractères
+}
+CapsLock & B:: {
+    Send(StrUpper(A_Clipboard))                  ; insère le presse-papier en majuscules
 }
 CapsLock & D:: {
-; if WinExist("cmd")
-if WinExist("ahk_exe WindowsTerminal.exe")   ; pour Windows 11
-    WinActivate                              ; bascule sur la fenêtre du cmd actuellement ouverte
-else
-	  Run 'cmd /k cd "C:\Users\%username%\'    ; ouvre la fenêtre du CMD dans le dossier utilisateur
+    ; if WinExist("cmd")
+    if WinExist("ahk_exe WindowsTerminal.exe")   ; pour Windows 11
+        WinActivate                              ; bascule sur la fenêtre du cmd actuellement ouverte
+    else
+        Run 'cmd /k cd "C:\Users\%username%\"'    ; ouvre la fenêtre du CMD dans le dossier utilisateur
 }
+
 CapsLock & N:: {
-if WinExist("OneNote")
-    WinActivate                              ; bascule sur la fenêtre de OneNote actuellement ouverte
-else
-	Run "C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE"     ; lance OneNote
+    if WinExist("OneNote")
+        WinActivate                              ; bascule sur la fenêtre de OneNote actuellement ouverte
+    else
+        Run "C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE"     ; lance OneNote
 }
 CapsLock & T:: {
-if WinExist("teamviewer")
-    WinActivate                              ; bascule sur la fenêtre de TeamViewer actuellement ouverte
-else
-	Run "C:\Program Files (x86)\TeamViewer\TeamViewer.exe"                ; lance TeamViewer
+    if WinExist("teamviewer")
+        WinActivate                              ; bascule sur la fenêtre de TeamViewer actuellement ouverte
+    else
+        Run "C:\Program Files\TeamViewer\TeamViewer.exe"                ; lance TeamViewer
 }
 CapsLock & W:: {
-Run "shell:startup"                          ; ouvre le dossier shell:startup dans explorer
+    Run "shell:startup"                          ; ouvre le dossier shell:startup dans explorer
 }
-CapsLock & E:: {
-	  Run 'explorer "C:\Users\%username%\'     ; ouvre le dossier utilisateur   dans explorer
-}
+
 CapsLock & F:: {                             ; ouvre le script autohotkey dans Notepad++
-    Run '"C:\Program Files\Notepad++\notepad++.exe" "C:\Users\%username%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\thomaslinux.ahk'
+    Run 'C:\Program Files\Notepad++\notepad++.exe "' EnvGet("USERPROFILE") "\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\thomaslinux.ahk" '"'
 }
-CapsLock & Z:: {                               ; envoie le texte Hello Wold
-SendText "Hello World"
-}
-; 2 pour supprimer
-²::Del
+;CapsLock & Z:: {                               ; envoie le texte Hello Wold
+;SendText "Hello World"
+;}
+; petit 2 pour supprimer
+; ²::Del
 
 ; tranparency
 ; WinSetTransparent 254, "ahk_exe msedge.exe"
@@ -100,25 +117,25 @@ SendText "Hello World"
 #HotIf WinActive("ahk_exe msedge.exe")
 ; Verr Maj devient utile
 CapsLock & A:: {
-; Send(FormatTime(A_Now, "/MM/yyyy"))
-SendText "example"
+    ; Send(FormatTime(A_Now, "/MM/yyyy"))
+    SendText "example"
 }
 
 #HotIf WinActive("ahk_exe WindowsTerminal.exe")
 CapsLock & Z:: {
-SendText "user "
-Send(A_Clipboard)
+    SendText "user "
+    Send(A_Clipboard)
 }
 CapsLock & E:: {
-SendText "checkin "
-Send(A_Clipboard)
+    SendText "checkin "
+    Send(A_Clipboard)
 }
 ; 2 pour supprimer
 ²:: {
-Send "{Ctrl & BS}"
+    Send "{Ctrl & BS}"
 }
 MButton:: {
-Send(A_Clipboard)
+    Send(A_Clipboard)
 }
 
 #HotIf
