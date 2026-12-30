@@ -18,8 +18,7 @@ cord := "Cordialement,{Enter}Thomas"
 ; Speakers/Heaphones/Output Controls/Multimedia
 #WheelUp:: Send "{Volume_Up 2}"	    ; #Winkey + Scroll mouse wheel up = increase volume
 #WheelDown:: Send "{Volume_Down 2}"	; #Winkey + Scroll mouse wheel down = decrease volume
-CapsLock & &:: Send "{Volume_Down 2}"
-CapsLock & ':: Send "{Volume_Up 2}" ; '
+
 #MButton::Volume_Mute	              ; #Winkey + Pressing mouse wheel = mute speakers
 ; CapsLock & Space:: {		   ; Bascule sur la fenêtre YouTube Music, met pause à la musique avec Espace, retourne sur la fenêtre précédente
 ; WinExist("A")                ; Enregistre la fenêtre actuelle pour WinActivate
@@ -34,8 +33,10 @@ CapsLock & Space:: {
     SendInput "{Media_Play_Pause}"
 }
 
-CapsLock & "::Media_Next    ; passe à la musique suivante "
-CapsLock & é::Media_Prev    ; passe à la musique précédente
+CapsLock & é:: Send "{Volume_Down 2}"                       ; verr maj + 2
+CapsLock & ":: Send "{Volume_Up 2}"                    ; "'   verr maj + 3
+CapsLock & &::Media_Prev    ; passe à la musique précédente   verr maj + 1
+CapsLock & '::Media_Next    ; passe à la musique suivante "   verr maj + 4
 
 ; # gestionnaire de presse papier copyq
 #V:: {
