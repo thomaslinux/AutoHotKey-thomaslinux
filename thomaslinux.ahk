@@ -51,8 +51,25 @@ CapsLock & é::Media_Prev    ; passe à la musique précédente
     else
         Run 'explorer.exe "' EnvGet("USERPROFILE") "\Downloads" '"'
 }
+; ouvrir un nouvel onglet dans explorateur quand il est en focus
+#HotIf WinActive("ahk_class CabinetWClass")
+#e::Send("^t")
+#HotIf
 
-; # Verr Maj devient utile
+; Override Ctrl + C with Ctrl + Insert
+; $^c:: {
+    ; KeyWait("Ctrl")           ; Wait for physical Ctrl release so modifiers don't clash
+    ; Send("^{Insert}")
+	; Send "^c"
+; }
+
+; Override Ctrl + V with Shift + Insert
+; ^v:: {
+    ; KeyWait("Ctrl")           ; Prevent sending Ctrl + Shift + Insert
+    ; Send("+{Insert}")
+	; Send "^v"
+; }
+; # Insertion de dates
 ;CapsLock & A:: {
 ;Send(FormatTime(A_Now, "/MM/yyyy"))          ; insère le mois et l'année
 ;}
@@ -60,19 +77,23 @@ CapsLock & é::Media_Prev    ; passe à la musique précédente
 ;Send(FormatTime(A_Now, "dd/MM/yyyy HH:mm"))  ; insère la date du jour
 ;}
 CapsLock & X:: {
-    Send(
+    KeyWait("CapsLock")
+    SendText(
         StrUpper(SubStr(A_Clipboard, 1, 1))                    ; insère la première lettre du presse-papier
         SubStr(StrLower(A_Clipboard), 2)              ; insère le reste des lettres du presse-papier en minuscules
     )
 }
 CapsLock & C:: {
-    Send(StrLower(A_Clipboard))                  ; insère le presse-papier en minuscules
+    KeyWait("CapsLock")
+    SendText(StrLower(A_Clipboard))                  ; insère le presse-papier en minuscules
 }
 CapsLock & V:: {
-    Send(A_Clipboard)                            ; insère le presse-papier sans mise en forme en simulant l'écriture de caractères
+    KeyWait("CapsLock")
+    SendText(A_Clipboard)                            ; insère le presse-papier sans mise en forme en simulant l'écriture de caractères
 }
 CapsLock & B:: {
-    Send(StrUpper(A_Clipboard))                  ; insère le presse-papier en majuscules
+    KeyWait("CapsLock")
+    SendText(StrUpper(A_Clipboard))                  ; insère le presse-papier en majuscules
 }
 CapsLock & D:: {
     ; if WinExist("cmd")
@@ -89,10 +110,12 @@ CapsLock & N:: {
         Run "C:\Program Files\Microsoft Office\root\Office16\ONENOTE.EXE"     ; lance OneNote
 }
 CapsLock & T:: {
-    if WinExist("teamviewer")
-        WinActivate                              ; bascule sur la fenêtre de TeamViewer actuellement ouverte
-    else
-        Run "C:\Program Files\TeamViewer\TeamViewer.exe"                ; lance TeamViewer
+    hwnd := WinExist("TeamViewer - Google Chrome")
+    
+    if (hwnd) {
+        WinActivate(hwnd) ; Force le focus sur cet ID précis
+    } else
+        Run '"C:\Program Files\Google\Chrome\Application\chrome.exe" https://web.teamviewer.com/'                ; lance TeamViewer
 }
 CapsLock & W:: {
     Run "shell:startup"                          ; ouvre le dossier shell:startup dans explorer
@@ -101,9 +124,7 @@ CapsLock & W:: {
 CapsLock & F:: {                             ; ouvre le script autohotkey dans Notepad++
     Run 'C:\Program Files\Notepad++\notepad++.exe "' EnvGet("USERPROFILE") "\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\thomaslinux.ahk" '"'
 }
-;CapsLock & Z:: {                               ; envoie le texte Hello Wold
-;SendText "Hello World"
-;}
+
 ; petit 2 pour supprimer
 ; ²::Del
 
@@ -113,6 +134,7 @@ CapsLock & F:: {                             ; ouvre le script autohotkey dans N
 
 ; si la fenêtre est Google Chrome
 #HotIf WinActive("ahk_exe chrome.exe")
+#HotIf
 
 #HotIf WinActive("ahk_exe msedge.exe")
 ; Verr Maj devient utile
@@ -120,6 +142,7 @@ CapsLock & A:: {
     ; Send(FormatTime(A_Now, "/MM/yyyy"))
     SendText "example"
 }
+#HotIf
 
 #HotIf WinActive("ahk_exe WindowsTerminal.exe")
 CapsLock & Z:: {
@@ -137,5 +160,4 @@ CapsLock & E:: {
 MButton:: {
     Send(A_Clipboard)
 }
-
 #HotIf
